@@ -1,45 +1,69 @@
-# Phân tích hiệu suất dịch vụ Topup MoMo 2020
+![MoMo Topup 2020 Dashboard](images/Page_1.png)
 
-Dự án phân tích dữ liệu giao dịch nạp tiền điện thoại (Topup) trên MoMo năm 2020 và dựng dashboard Power BI theo dõi hiệu suất, nhằm trả lời câu hỏi: **làm sao tăng trưởng Topup mà vẫn có lãi trước sức ép cashback từ đối thủ?**
+# 📊 Tăng trưởng Topup mà vẫn có lãi trước sức ép cashback – MoMo Topup 2020 | Power BI
+
+_Phân tích hiệu suất dịch vụ nạp tiền điện thoại (Topup) trên ví điện tử MoMo năm 2020 và đánh giá đề xuất tăng cashback._
+
+- **Business question:** Làm sao tăng trưởng Topup mà vẫn có lãi khi đối thủ đang cashback sâu? Có nên tăng cashback lên 2–3% cho mọi nhà mạng không?
+- **Domain:** Ví điện tử / Fintech – dịch vụ nạp tiền điện thoại
+- **Tools:** Excel · Power Query · Power BI (mô hình hình sao, DAX)
 
 > Đây là dự án cá nhân dựa trên bài take-home test, không phải sản phẩm chính thức của MoMo. Dữ liệu là mẫu nhỏ, không phản ánh quy mô thực tế của công ty.
 
-![Trang Tổng quan](images/Page_1.png)
+---
 
-## Mục lục
+## 📑 Table of Contents
 
-1. [Bối cảnh](#1-bối-cảnh)
-2. [Dữ liệu](#2-dữ-liệu)
-3. [Cấu trúc thư mục](#3-cấu-trúc-thư-mục)
-4. [Quy trình thực hiện](#4-quy-trình-thực-hiện)
-5. [Làm sạch dữ liệu](#5-làm-sạch-dữ-liệu)
-6. [Mô hình dữ liệu và công thức](#6-mô-hình-dữ-liệu-và-công-thức)
-7. [Dashboard](#7-dashboard)
-8. [Cấu trúc thư mục](#8-cấu-trúc-thư-mục)
-9. [Cách sử dụng](#9-cách-sử-dụng)
+1. [📌 Background & Overview](#-background--overview)
+2. [📂 Dataset Description & Data Structure](#-dataset-description--data-structure)
+3. [🧠 Design Thinking Process](#-design-thinking-process)
+4. [📊 Key Insights & Visualizations](#-key-insights--visualizations)
+5. [🔎 Final Conclusion & Recommendations](#-final-conclusion--recommendations)
 
-## 1. Bối cảnh
+---
 
-Khi khách nạp tiền điện thoại qua MoMo, nhà mạng trả hoa hồng cho MoMo. MoMo hoàn lại 1% cashback cho khách và giữ phần còn lại. Đối thủ đang cashback sâu, nên MoMo cân nhắc tăng cashback lên 2% đến 3% tùy nhà mạng.
+## 📌 Background & Overview
 
-| Hạng mục | Nội dung |
-|---|---|
-| Người dùng chính | Trưởng sản phẩm Topup |
-| North Star 1 | Lợi nhuận Topup hàng tháng |
-| North Star 2 | Doanh thu Topup hàng tháng |
-| Góc nhìn | Tổng quan, Nhà mạng, Nhóm người dùng |
+### 📖 What is this project about?
 
-## 2. Dữ liệu
+Khi khách nạp tiền điện thoại qua MoMo, nhà mạng trả hoa hồng cho MoMo. MoMo hoàn lại 1% cashback cho khách và giữ phần còn lại. Đối thủ đang cashback sâu, nên MoMo cân nhắc tăng cashback lên 2–3% tùy nhà mạng. Dự án dựng dashboard Power BI 4 trang nhằm:
 
-Nguồn: [`raws/3) Take-home Test_Questions.xlsx`](raws/3%29%20Take-home%20Test_Questions.xlsx)
+✔️ Theo dõi lợi nhuận và doanh thu Topup hàng tháng (2 North Star Metric).
+✔️ Tìm ra lợi nhuận thật sự đến từ nhà mạng nào và nhóm người dùng nào.
+✔️ Mô phỏng tác động của mức cashback đề xuất lên lợi nhuận, và giao dịch phải tăng bao nhiêu để hoà vốn.
+✔️ Đưa ra hành động cụ thể kèm chỉ số theo dõi.
+
+### 👤 Who is this project for?
+
+✔️ Trưởng sản phẩm Topup (người dùng chính của dashboard)
+✔️ Bộ phận Tài chính và Marketing khi quyết định ngân sách cashback, khuyến mãi
+✔️ Bộ phận làm việc với nhà mạng khi đàm phán hoa hồng
+
+---
+
+## 📂 Dataset Description & Data Structure
+
+### 📌 Data Source
+
+- **Source:** Bài take-home test, file [`raws/3) Take-home Test_Questions.xlsx`](raws/3%29%20Take-home%20Test_Questions.xlsx)
+- **Size:** 3 bảng: 13.495 giao dịch, 13.428 dòng thông tin người dùng (13.390 người sau khi bỏ trùng), 5 nhà mạng
+- **Period:** 01/01/2020 – 31/12/2020
+- **Format:** .xlsx
+
+### 📊 Data Structure & Relationships
+
+#### 1️⃣ Table Schema & Data Snapshot
+
+Dự án dùng cả 3 bảng trong file gốc:
 
 | Bảng | Quy mô | Nội dung |
 |---|---|---|
 | `Transactions` | 13.495 giao dịch | Người dùng, mã đơn, ngày, số tiền, nhà mạng, trạng thái mua hộ |
-| `User_Info` | 13.428 dòng, còn 13.390 người sau khi bỏ trùng | Ngày dùng đầu tiên, địa điểm, tuổi, giới tính |
+| `User_Info` | 13.428 dòng | Ngày dùng đầu tiên, địa điểm, tuổi, giới tính |
 | `Commission` | 5 nhà mạng | Tỷ lệ hoa hồng trả cho MoMo |
 
-Thời gian giao dịch: 01/01/2020 đến 31/12/2020.
+<details>
+<summary>Bảng <code>Commission</code> và mức cashback đề xuất (bấm để mở)</summary>
 
 | Nhà mạng | Hoa hồng | Cashback hiện tại | Cashback đề xuất |
 |---|---:|---:|---:|
@@ -49,34 +73,35 @@ Thời gian giao dịch: 01/01/2020 đến 31/12/2020.
 | Vietnamobile | 4% | 1% | 3% |
 | Gmobile | 4% | 1% | 3% |
 
-## 3. Cấu trúc thư mục
+</details>
 
-```text
-.
-├── README.md
-├── raws/
-│   └── 3) Take-home Test_Questions.xlsx   # Dữ liệu gốc (Transactions, User_Info, Commission)
-├── power_bi/
-│   ├── Momo_finance_dashboard.pbix        # File Power BI (Power Query, mô hình, DAX, báo cáo)
-│   └── Momo_finance_dashboard.pdf         # Bản xuất PDF của dashboard
-└── images/
-    ├── Modeling.png                       # Sơ đồ mô hình dữ liệu
-    ├── Page_1.png                         # Trang Tổng quan
-    ├── Page_2.png                         # Trang Nhà mạng
-    ├── Page_3.png                         # Trang Nhóm người dùng
-    └── Page_4.png                         # Trang Recommendation + Insight
-```
+#### 2️⃣ Data Relationships
 
-## 4. Quy trình thực hiện
+Mô hình hình sao gồm 1 bảng sự kiện `Transactions` và 3 bảng chiều `Users`, `Commission`, `Date`.
 
-1. Thấu hiểu bên liên quan bằng 5W1H và Empathy Map
-2. Xác định North Star Metric, góc nhìn và Growth Formula
-3. Khám phá và làm sạch dữ liệu
-4. Xây dựng mô hình dữ liệu dạng hình sao và các chỉ số
-5. Thiết kế và dựng dashboard
-6. Rút ra insight và đề xuất hành động
+![Mô hình dữ liệu](images/Modeling.png)
 
-## 5. Làm sạch dữ liệu
+| Quan hệ | Khóa | Loại | Trạng thái |
+|---|---|---|---|
+| `Users` → `Transactions` | `User_ID` | 1:N | Kích hoạt |
+| `Commission` → `Transactions` | `Merchant_ID` | 1:N | Kích hoạt |
+| `Date` → `Transactions` | `Date` = `Transaction_Date` | 1:N | Kích hoạt |
+| `Date` → `Users` | `Date` = `First_Tran_Date` | 1:N | Không kích hoạt (dùng cho chỉ số người dùng mới) |
+
+---
+
+## 🧠 Design Thinking Process
+
+| Bước | Nội dung |
+|---|---|
+| 1️⃣ **Empathize** | Dùng 5W1H và Empathy Map cho Trưởng sản phẩm Topup: đang chịu sức ép cashback từ đối thủ, cần tăng trưởng nhưng không được "đốt" hết lợi nhuận. |
+| 2️⃣ **Define point of view** | North Star 1: **Lợi nhuận Topup hàng tháng**; North Star 2: **Doanh thu Topup hàng tháng**. Growth Formula: Lợi nhuận = GMV × (Hoa hồng % − Cashback %). Ba góc nhìn: Tổng quan, Nhà mạng, Nhóm người dùng. |
+| 3️⃣ **Ideate** | Mỗi góc nhìn thành một trang trả lời một câu hỏi; thêm bảng kịch bản cashback để tính số lần giao dịch phải tăng để giữ lợi nhuận; trang cuối gom kết luận và hành động. |
+| 4️⃣ **Prototype and review** | Dựng dashboard khung 1920 × 1080 (màu `#A50064`, `#FFFFFF`, `#000000`), đối chiếu tổng số với dữ liệu gốc: GMV 694.604.234đ, doanh thu 18.712.727đ, lợi nhuận 11.766.685đ. |
+
+## ⚒️ Main Process
+
+1️⃣ **Data Cleaning & Preprocessing (Power Query)**
 
 | Vấn đề | Số dòng | Cách xử lý |
 |---|---:|---|
@@ -89,20 +114,9 @@ Thời gian giao dịch: 01/01/2020 đến 31/12/2020.
 | `User_id` trùng | 38 | Giữ dòng đủ thông tin nhất, nếu bằng nhau giữ dòng đầu |
 | Số tiền bất thường | 9 | Giữ lại và gắn cờ (`Amount_Flag`), chiếm khoảng 1,8% GMV |
 
-Tuổi và địa điểm `Unknown` được giữ thành nhóm riêng. "Other" và "Other Cities" được giữ riêng vì dữ liệu không giải thích khác biệt.
+Tuổi và địa điểm `Unknown` được giữ thành nhóm riêng; "Other" và "Other Cities" giữ riêng vì dữ liệu không giải thích khác biệt.
 
-## 6. Mô hình dữ liệu và công thức
-
-Mô hình hình sao gồm 1 bảng sự kiện `Transactions` và 3 bảng chiều `Users`, `Commission`, `Date`.
-
-![Mô hình dữ liệu](images/Modeling.png)
-
-| Quan hệ | Khóa | Loại | Trạng thái |
-|---|---|---|---|
-| `Users` → `Transactions` | `User_ID` | 1:N | Kích hoạt |
-| `Commission` → `Transactions` | `Merchant_ID` | 1:N | Kích hoạt |
-| `Date` → `Transactions` | `Date` = `Transaction_Date` | 1:N | Kích hoạt |
-| `Date` → `Users` | `Date` = `First_Tran_Date` | 1:N | Không kích hoạt (dùng cho chỉ số người dùng mới) |
+2️⃣ **Modeling & DAX Measures**
 
 | Chỉ số | Công thức |
 |---|---|
@@ -116,12 +130,7 @@ Mô hình hình sao gồm 1 bảng sự kiện `Transactions` và 3 bảng chi�
 
 Lợi nhuận ở đây chỉ trừ cashback, chưa gồm chi phí vận hành và marketing.
 
-## 7. Dashboard
-
-Khung 1920 × 1080, màu chủ đạo `#A50064`, `#FFFFFF`, `#000000`. Gồm 4 trang, chuyển trang bằng các nút ở góc trên bên phải.
-
-- File Power BI: [`power_bi/Momo_finance_dashboard.pbix`](power_bi/Momo_finance_dashboard.pbix)
-- Bản PDF xem nhanh: [`power_bi/Momo_finance_dashboard.pdf`](power_bi/Momo_finance_dashboard.pdf)
+3️⃣ **Power BI Visualization:** 4 trang, chuyển trang bằng nút ở góc trên bên phải.
 
 | Trang | Câu hỏi trả lời | Bộ lọc |
 |---|---|---|
@@ -130,44 +139,75 @@ Khung 1920 × 1080, màu chủ đạo `#A50064`, `#FFFFFF`, `#000000`. Gồm 4 t
 | 3. Nhóm người dùng | Ai mang lại giá trị cao nhất, nên nhắm vào nhóm nào? | Tháng, Nhà mạng, Giới tính, Địa điểm |
 | 4. Recommendation + Insight | Kết luận và nên làm gì tiếp theo? | Không |
 
-### Trang 1. Tổng quan
+- File Power BI: [`power_bi/Momo_finance_dashboard.pbix`](power_bi/Momo_finance_dashboard.pbix)
+- Bản PDF xem nhanh: [`power_bi/Momo_finance_dashboard.pdf`](power_bi/Momo_finance_dashboard.pdf)
 
-7 thẻ KPI so sánh với tháng trước (lợi nhuận, doanh thu, biên lợi nhuận, GMV, số giao dịch, giá trị trung bình, người dùng mới), xu hướng theo tháng và mức giao dịch theo ngày trong tháng, theo thứ trong tuần.
+---
+
+## 📊 Key Insights & Visualizations
+
+### 🔍 Dashboard Preview
+
+#### 1️⃣ Tổng quan
 
 ![Trang Tổng quan](images/Page_1.png)
 
-### Trang 2. Nhà mạng
+📌 Analysis 1:
+- **Observation:** Cả năm đạt GMV 694,6 triệu, doanh thu 18,7 triệu, lợi nhuận 11,8 triệu, biên lợi nhuận 62,9%. Tháng 12 so với tháng 1, số giao dịch tăng 25,5% và lợi nhuận tăng 17,6%, nhưng giá trị trung bình mỗi giao dịch giảm 9,2%. Các ngày 10, 20 và 28–31 có trung bình 51,2 giao dịch/ngày so với 33,7 của các ngày còn lại; Chủ nhật thấp nhất (34,0).
+- **Recommendation:** Chạy nhắc nạp trước các ngày 10, 20 và cuối tháng, thử kích cầu vào Chủ nhật; đối chiếu với lịch khuyến mãi để biết cao điểm đến từ đâu.
 
-So sánh tỷ trọng GMV với tỷ trọng lợi nhuận, lợi nhuận hiện tại với lợi nhuận theo cashback đề xuất, và bảng kịch bản cho biết giao dịch phải tăng bao nhiêu lần để giữ lợi nhuận.
+#### 2️⃣ Nhà mạng
 
 ![Trang Nhà mạng](images/Page_2.png)
 
-### Trang 3. Nhóm người dùng
+📌 Analysis 2:
+- **Observation:** Viettel chiếm 51,5% GMV nhưng chỉ 30,4% lợi nhuận (hoa hồng thấp nhất, 2%); Mobifone lãi nhiều nhất (32,6% lợi nhuận); Vinaphone chỉ 17,8% GMV nhưng tạo 31,4% lợi nhuận. Nếu áp cashback đề xuất cho mọi nhà mạng mà giao dịch không đổi, **lợi nhuận giảm 79,5%**; giao dịch phải tăng **×4,9** để hoà vốn, và Viettel không còn lãi (biên 0%).
+- **Recommendation:** Không áp cashback đề xuất đồng loạt. Nếu cần tăng, dùng mức thấp hơn (Viettel 1%, Mobifone 1,5%, còn lại 2%): lợi nhuận chỉ giảm 20,5% và cần ×1,3 giao dịch để hoà vốn. Đàm phán tăng hoa hồng Viettel thêm 0,5 điểm % (+15,2% lợi nhuận).
 
-Lợi nhuận theo nhóm tuổi, địa điểm, giới tính, người dùng cũ/mới, và tỷ trọng Mua hộ so với Tự mua.
+#### 3️⃣ Nhóm người dùng
 
 ![Trang Nhóm người dùng](images/Page_3.png)
 
-### Trang 4. Recommendation + Insight
+📌 Analysis 3:
+- **Observation:** Mua hộ chỉ chiếm 16,6% số giao dịch nhưng tạo 36,5% GMV và 39,2% lợi nhuận (2.066 đồng lợi nhuận mỗi giao dịch so với 635 đồng của Tự mua). Tuổi càng cao, giá trị càng lớn: trên 37 tuổi đạt 1.141 đồng mỗi giao dịch, 18–22 tuổi chỉ 590 đồng; 25,4% giao dịch của nhóm trên 37 tuổi là Mua hộ. Người dùng cũ tạo 70,6% lợi nhuận.
+- **Recommendation:** Ưu đãi có chọn lọc cho Mua hộ từ 100.000đ, ưu tiên khách từ 33 tuổi, thay vì tăng cashback cho tất cả.
 
-Kết luận chính, nhận xét tổng quan, 6 hành động đề xuất kèm căn cứ, và tác động lên 4 bên: người dùng, tài chính MoMo, nhà mạng, cạnh tranh.
+#### 4️⃣ Recommendation + Insight
 
 ![Trang Recommendation + Insight](images/Page_4.png)
 
-## 8. Giới hạn
+📌 Analysis 4:
+- **Observation:** Trang tổng hợp kết luận chính, 6 hành động đề xuất (A1–A6) kèm insight làm căn cứ và chỉ số theo dõi, cùng tác động lên 4 bên: người dùng, tài chính MoMo (chi phí cashback tăng từ 37,1% lên 87,1% doanh thu nếu giao dịch không đổi), nhà mạng và cạnh tranh.
+- **Recommendation:** Thử A/B cashback trên một nhóm nhỏ trước khi áp dụng rộng, vì dữ liệu chưa đo được khách phản ứng với cashback ra sao.
 
-- Dữ liệu là mẫu nhỏ, nên đọc theo tỷ trọng và xu hướng, không phải quy mô thật.
-- Gần như mỗi người chỉ có một giao dịch, nên không đo được retention và tần suất.
-- Số người dùng mới giảm từ 603 (tháng 1) xuống 76 (tháng 12) có thể do cách lấy mẫu.
-- Không có dữ liệu đối thủ, mức phản ứng với khuyến mãi, lịch khuyến mãi hay mục tiêu tháng.
-- Kịch bản cashback giả định số giao dịch và cơ cấu nhà mạng không đổi.
+---
 
+## 🔎 Final Conclusion & Recommendations
 
+👉🏻 Dựa trên các phân tích trên, đề xuất **Trưởng sản phẩm Topup** cân nhắc:
 
-## 9. Cách sử dụng
+📌 Key Takeaways:
+✔️ **Không áp cashback đề xuất cho mọi nhà mạng:** mất 79,5% lợi nhuận, cần ×4,9 giao dịch để hoà vốn. Nếu buộc phải tăng, dùng phương án thấp hơn (lợi nhuận −20,5%, cần ×1,3 giao dịch) và thử A/B trước.
+✔️ **Nhiều GMV chưa chắc nhiều lãi:** Viettel có 51,5% GMV nhưng biên thấp; ưu tiên đàm phán tăng hoa hồng Viettel trước khi tăng cashback.
+✔️ **Dồn ưu đãi vào nhóm giá trị cao:** Mua hộ và khách trên 33 tuổi mang lại lợi nhuận mỗi giao dịch cao gấp 2–3 lần.
+✔️ **Tận dụng cao điểm ngày 10, 20, cuối tháng** cho các chiến dịch nhắc nạp.
+
+**Hạn chế:** dữ liệu là mẫu nhỏ nên đọc theo tỷ trọng và xu hướng; gần như mỗi người chỉ có một giao dịch nên chưa đo được retention; số người dùng mới giảm từ 603 (tháng 1) xuống 76 (tháng 12) có thể do cách lấy mẫu; không có dữ liệu đối thủ, lịch khuyến mãi hay mục tiêu tháng; kịch bản cashback giả định số giao dịch và cơ cấu nhà mạng không đổi.
+
+<details>
+<summary>Cách mở dashboard (bấm để mở)</summary>
 
 1. Tải hoặc clone repository này.
 2. Chỉ cần xem kết quả: mở [`power_bi/Momo_finance_dashboard.pdf`](power_bi/Momo_finance_dashboard.pdf).
 3. Muốn tương tác: mở `power_bi/Momo_finance_dashboard.pbix` bằng Power BI Desktop.
 4. Nếu Power BI báo không tìm thấy dữ liệu, vào **Transform data → Data source settings**, đổi đường dẫn tới file `raws/3) Take-home Test_Questions.xlsx` trên máy của bạn, rồi bấm **Refresh**.
-5. Đối chiếu kết quả: GMV 694.604.234đ, doanh thu 18.712.727đ, lợi nhuận 11.766.685đ.
+
+```text
+.
+├── raws/3) Take-home Test_Questions.xlsx   # Dữ liệu gốc
+├── power_bi/Momo_finance_dashboard.pbix    # File Power BI
+├── power_bi/Momo_finance_dashboard.pdf     # Bản PDF
+└── images/                                 # Ảnh mô hình và 4 trang dashboard
+```
+
+</details>
