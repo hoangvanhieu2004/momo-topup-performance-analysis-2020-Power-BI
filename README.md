@@ -1,6 +1,6 @@
 ![MoMo Topup 2020 Dashboard](images/Page_1.png)
 
-# 📊 Tăng trưởng Topup mà vẫn có lãi trước sức ép cashback – MoMo Topup 2020 | Power BI
+# 📊 MoMo Topup Profitability Analysis | Power BI
 
 _Phân tích hiệu suất dịch vụ nạp tiền điện thoại (Topup) trên ví điện tử MoMo năm 2020 và đánh giá đề xuất tăng cashback._
 
