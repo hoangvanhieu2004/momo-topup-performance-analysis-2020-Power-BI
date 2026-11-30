@@ -186,11 +186,12 @@ Lợi nhuận ở đây chỉ trừ cashback, chưa gồm chi phí vận hành v
 
 👉🏻 Dựa trên các phân tích trên, đề xuất **Trưởng sản phẩm Topup** cân nhắc:
 
-📌 Key Takeaways:
-✔️ **Không áp cashback đề xuất cho mọi nhà mạng:** mất 79,5% lợi nhuận, cần ×4,9 giao dịch để hoà vốn. Nếu buộc phải tăng, dùng phương án thấp hơn (lợi nhuận −20,5%, cần ×1,3 giao dịch) và thử A/B trước.
-✔️ **Nhiều GMV chưa chắc nhiều lãi:** Viettel có 51,5% GMV nhưng biên thấp; ưu tiên đàm phán tăng hoa hồng Viettel trước khi tăng cashback.
-✔️ **Dồn ưu đãi vào nhóm giá trị cao:** Mua hộ và khách trên 33 tuổi mang lại lợi nhuận mỗi giao dịch cao gấp 2–3 lần.
-✔️ **Tận dụng cao điểm ngày 10, 20, cuối tháng** cho các chiến dịch nhắc nạp.
+| # | Key Insight | Recommendation | Bộ phận |
+|---|---|---|---|
+| 1 | **Cashback đề xuất làm mất 79,5% lợi nhuận** nếu giao dịch không đổi; cần ×4,9 giao dịch để hoà vốn | Không áp đồng loạt. Nếu buộc phải tăng, dùng mức thấp hơn (lợi nhuận −20,5%, cần ×1,3 giao dịch) và thử A/B trước | Sản phẩm Topup, Tài chính |
+| 2 | **Nhiều GMV chưa chắc nhiều lãi**: Viettel chiếm 51,5% GMV nhưng chỉ 30,4% lợi nhuận | Đàm phán tăng hoa hồng Viettel thêm 0,5 điểm % (+15,2% lợi nhuận) trước khi tăng cashback | Đối tác nhà mạng |
+| 3 | **Mua hộ và khách lớn tuổi có giá trị cao**: Mua hộ lãi ~3,3 lần mỗi giao dịch so với Tự mua; khách trên 37 tuổi gấp ~1,9 lần nhóm 18–22 | Dồn ưu đãi cho Mua hộ từ 100.000đ, ưu tiên khách từ 33 tuổi | Marketing |
+| 4 | **Cao điểm ngày 10, 20 và cuối tháng**: 51,2 giao dịch/ngày so với 33,7 ngày thường | Chạy nhắc nạp trước các ngày cao điểm, thử kích cầu Chủ nhật | Marketing |
 
 **Hạn chế:** dữ liệu là mẫu nhỏ nên đọc theo tỷ trọng và xu hướng; gần như mỗi người chỉ có một giao dịch nên chưa đo được retention; số người dùng mới giảm từ 603 (tháng 1) xuống 76 (tháng 12) có thể do cách lấy mẫu; không có dữ liệu đối thủ, lịch khuyến mãi hay mục tiêu tháng; kịch bản cashback giả định số giao dịch và cơ cấu nhà mạng không đổi.
 
